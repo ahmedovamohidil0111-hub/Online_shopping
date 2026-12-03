@@ -12,7 +12,7 @@ body {
 }
 
 header {
-    background: #172554;
+    background: #7c3aed;
     color: white;
     padding: 25px 8%;
     display: flex;
@@ -52,7 +52,7 @@ nav a {
 }
 
 button {
-    background: #2563eb;
+    background: #5385f2;
     color: white;
     border: none;
     padding: 13px 25px;
