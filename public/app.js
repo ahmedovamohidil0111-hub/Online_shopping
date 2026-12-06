@@ -7,6 +7,44 @@ let selectedCategory = '';
 let cart = JSON.parse(localStorage.getItem('online-store-cart') || '[]');
 let auth = JSON.parse(localStorage.getItem('online-store-auth') || 'null');
 
+// Mahsulot rasmi: bazadagi rasm bo'lmasa yoki ochilmasa, nomiga mos lokal rasm tanlanadi.
+const IMAGE_DIR = '/images/products/';
+const NAME_IMAGE_RULES = [
+  [/earbud|airpod|\btws\b|simsiz quloqchin|беспроводн\S* наушник/i, 'earbuds'],
+  [/head(set|phone)|quloqchin|naushnik|наушник|гарнитур/i, 'headset'],
+  [/sneaker|shoe|krossov|poyabzal|oyoq kiyim|туфл|кроссов|обув|кед/i, 'sneakers'],
+  [/jacket|coat|denim|kurtka|palto|jinsi|куртк|пальто|джинс/i, 'denim-jacket'],
+  [/t-?shirt|shirt|futbolka|ko.?ylak|футболк|рубашк|кофт/i, 'tshirt'],
+  [/watch|soat|час(ы|ов)/i, 'smart-watch'],
+  [/speaker|karnay|dinamik|колонк|динамик/i, 'speaker'],
+  [/wallet|purse|hamyon|кошел|портмоне/i, 'wallet'],
+  [/glass|ko.?zoynak|очк/i, 'sunglasses'],
+  [/backpack|bag|ryukzak|sumka|рюкзак|сумк/i, 'backpack'],
+  [/power ?bank|quvvat|zaryad|charger|пауэр|зарядн|аккумулятор/i, 'power-bank'],
+  [/keyboard|klaviatura|клавиатур/i, 'keyboard']
+];
+function guessImage(p) {
+  const texts = [p.name || '', `${p.name || ''} ${p.description || ''}`];
+  for (const text of texts) for (const [rule, file] of NAME_IMAGE_RULES) if (rule.test(text)) return `${IMAGE_DIR}${file}.jpg`;
+  return '';
+}
+function productImage(p) {
+  let src = String(p.image || '').trim();
+  if (src && !/^(https?:)?\/\//i.test(src) && !src.startsWith('/') && !src.startsWith('data:')) src = '/' + src.replace(/^\.?\//, '');
+  return src || guessImage(p);
+}
+function imageTag(p, className = '') {
+  const src = productImage(p), fallback = guessImage(p);
+  if (!src) return className ? '' : '<span>✦</span>';
+  return `<img ${className ? `class="${className}"` : ''} src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(p.name)}" loading="lazy">`;
+}
+function wireImageFallbacks(root) {
+  root.querySelectorAll('img[data-fallback]').forEach(img => img.addEventListener('error', () => {
+    const fallback = img.dataset.fallback;
+    if (fallback && !img.src.endsWith(fallback)) { img.src = fallback; return; }
+    if (img.classList.contains('cart-thumb')) img.remove(); else img.parentElement.innerHTML = '<span>✦</span>';
+  }));
+}
 function saveCart() { localStorage.setItem('online-store-cart', JSON.stringify(cart)); updateCartCount(); }
 function updateCartCount() { const el = $('#cart-count'); if (el) el.textContent = cart.reduce((sum, item) => sum + item.quantity, 0); }
 function renderCategories() {
@@ -18,7 +56,8 @@ function renderProducts() {
   const container = $('#products-list'); if (!container) return;
   const query = ($('#product-search')?.value || '').trim().toLowerCase();
   const shown = products.filter(p => (!selectedCategory || Number(p.category_id) === Number(selectedCategory)) && (!query || `${p.name} ${p.description || ''} ${p.category_name || ''}`.toLowerCase().includes(query)));
-  container.innerHTML = shown.length ? shown.map(p => `<article class="product-card"><div class="product-image">${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.parentElement.innerHTML='✦'">` : '<span>✦</span>'}</div><div class="product-info"><small>${escapeHtml(p.category_name || 'Tanlangan mahsulot')}</small><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || '')}</p><div class="product-buy"><strong>${money(p.price)}</strong><button class="add-button" data-add="${Number(p.id)}" aria-label="Savatchaga qo‘shish">+ Savatchaga</button></div></div></article>`).join('') : `<div class="empty-state">${products.length ? 'Bu bo‘limda mahsulot topilmadi.' : 'Hozircha mahsulotlar mavjud emas. MySQL bazasidagi products jadvalini tekshiring.'}</div>`;
+  container.innerHTML = shown.length ? shown.map(p => `<article class="product-card"><div class="product-image">${imageTag(p)}</div><div class="product-info"><small>${escapeHtml(p.category_name || 'Tanlangan mahsulot')}</small><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || '')}</p><div class="product-buy"><strong>${money(p.price)}</strong><button class="add-button" data-add="${Number(p.id)}" aria-label="Savatchaga qo‘shish">+ Savatchaga</button></div></div></article>`).join('') : `<div class="empty-state">${products.length ? 'Bu bo‘limda mahsulot topilmadi.' : 'Hozircha mahsulotlar mavjud emas. MySQL bazasidagi products jadvalini tekshiring.'}</div>`;
+  wireImageFallbacks(container);
   container.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => addToCart(Number(button.dataset.add))));
 }
 function toast(message) { const el = $('#toast'); if (!el) return; el.textContent = message; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2500); }
@@ -31,9 +70,10 @@ function ensureModal() {
 function openModal(html) { ensureModal(); $('#modal-content').innerHTML = html; $('#store-modal').classList.add('open'); $('#store-modal').setAttribute('aria-hidden', 'false'); }
 function closeModal() { const modal = $('#store-modal'); if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); } }
 function showCart() {
-  const lines = cart.map(item => { const p = products.find(row => Number(row.id) === item.productId); return p ? `<div class="cart-row">${p.image ? `<img class="cart-thumb" src="${escapeHtml(p.image)}" alt="">` : ''}<div class="cart-info"><b>${escapeHtml(p.name)}</b><small>${money(p.price)} × <button data-qty="${p.id}" data-step="-1">−</button> ${item.quantity} <button data-qty="${p.id}" data-step="1">+</button></small></div><strong>${money(p.price * item.quantity)}</strong><button class="remove-item" data-remove="${p.id}" aria-label="O‘chirish">×</button></div>` : ''; }).join('');
+  const lines = cart.map(item => { const p = products.find(row => Number(row.id) === item.productId); return p ? `<div class="cart-row">${imageTag(p, 'cart-thumb')}<div class="cart-info"><b>${escapeHtml(p.name)}</b><small>${money(p.price)} × <button data-qty="${p.id}" data-step="-1">−</button> ${item.quantity} <button data-qty="${p.id}" data-step="1">+</button></small></div><strong>${money(p.price * item.quantity)}</strong><button class="remove-item" data-remove="${p.id}" aria-label="O‘chirish">×</button></div>` : ''; }).join('');
   const total = cart.reduce((sum, item) => { const p = products.find(row => Number(row.id) === item.productId); return sum + (p ? Number(p.price) * item.quantity : 0); }, 0);
   openModal(`<span class="eyebrow">SIZNING TANLOVINGIZ</span><h2>Savatcha</h2>${lines || '<p class="empty-state">Savatchangiz hozircha bo‘sh.</p>'}<div class="cart-total"><span>Jami</span><strong>${money(total)}</strong></div><button class="primary-btn checkout-btn" ${cart.length ? '' : 'disabled'}>Buyurtmani rasmiylashtirish</button>`);
+  wireImageFallbacks($('#modal-content'));
   $('#modal-content').querySelectorAll('[data-qty]').forEach(b => b.addEventListener('click', () => { const item = cart.find(i => i.productId === Number(b.dataset.qty)); if (item) item.quantity += Number(b.dataset.step); cart = cart.filter(i => i.quantity > 0); saveCart(); showCart(); }));
   $('#modal-content').querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => { cart = cart.filter(i => i.productId !== Number(b.dataset.remove)); saveCart(); showCart(); }));
   $('.checkout-btn')?.addEventListener('click', checkout);
