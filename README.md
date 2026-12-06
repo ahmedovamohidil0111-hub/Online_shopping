@@ -53,3 +53,8 @@ public/        Frontend (index.html, style.css, app.js)
 | POST | `/api/auth/login` | Kirish |
 | GET  | `/api/auth/me` | Joriy foydalanuvchi (token kerak) |
 | POST | `/api/orders` | Buyurtma berish (token kerak) |
+
+## Rasmlar
+Mahsulot fotosuratlari [Unsplash](https://unsplash.com) saytidan olingan
+([Unsplash License](https://unsplash.com/license) — bepul foydalanish mumkin) va
+`public/images/products/` papkasida saqlangan, shuning uchun sayt internetsiz ham ishlaydi.
