@@ -1,6 +1,66 @@
+const $ = (selector) => document.querySelector(selector);
+const money = (value) => new Intl.NumberFormat('uz-UZ', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(Number(value) || 0);
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let products = [];
+let categories = [];
+let selectedCategory = '';
+let cart = JSON.parse(localStorage.getItem('online-store-cart') || '[]');
+let auth = JSON.parse(localStorage.getItem('online-store-auth') || 'null');
 
-function showProducts() {
-    document.getElementById("products").scrollIntoView({
-        behavior: "smooth"
-    });
+function saveCart() { localStorage.setItem('online-store-cart', JSON.stringify(cart)); updateCartCount(); }
+function updateCartCount() { const el = $('#cart-count'); if (el) el.textContent = cart.reduce((sum, item) => sum + item.quantity, 0); }
+function renderCategories() {
+  const box = $('.category-list'); if (!box || !categories.length) return;
+  box.innerHTML = `<button class="category-card ${selectedCategory === '' ? 'active' : ''}" data-category=""><span>✦</span><h3>Barchasi</h3><small>Hamma mahsulotlar</small></button>` + categories.map((c, i) => `<button class="category-card ${selectedCategory === c.id ? 'active' : ''}" data-category="${c.id}"><span>${['✦','⌚','👟','🎧'][i % 4]}</span><h3>${escapeHtml(c.name)}</h3><small>Kategoriyani ko‘rish</small></button>`).join('');
+  box.querySelectorAll('[data-category]').forEach(button => button.addEventListener('click', () => { selectedCategory = button.dataset.category ? Number(button.dataset.category) : ''; renderProducts(); renderCategories(); $('#products').scrollIntoView({ behavior: 'smooth' }); }));
 }
+function renderProducts() {
+  const container = $('#products-list'); if (!container) return;
+  const query = ($('#product-search')?.value || '').trim().toLowerCase();
+  const shown = products.filter(p => (!selectedCategory || Number(p.category_id) === Number(selectedCategory)) && (!query || `${p.name} ${p.description || ''} ${p.category_name || ''}`.toLowerCase().includes(query)));
+  container.innerHTML = shown.length ? shown.map(p => `<article class="product-card"><div class="product-image">${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.parentElement.innerHTML='✦'">` : '<span>✦</span>'}</div><div class="product-info"><small>${escapeHtml(p.category_name || 'Tanlangan mahsulot')}</small><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || '')}</p><div class="product-buy"><strong>${money(p.price)}</strong><button class="add-button" data-add="${Number(p.id)}" aria-label="Savatchaga qo‘shish">+ Savatchaga</button></div></div></article>`).join('') : `<div class="empty-state">${products.length ? 'Bu bo‘limda mahsulot topilmadi.' : 'Hozircha mahsulotlar mavjud emas. MySQL bazasidagi products jadvalini tekshiring.'}</div>`;
+  container.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => addToCart(Number(button.dataset.add))));
+}
+function toast(message) { const el = $('#toast'); if (!el) return; el.textContent = message; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2500); }
+function addToCart(id) { const product = products.find(p => Number(p.id) === id); if (!product) return; const row = cart.find(item => item.productId === id); if (row) row.quantity = Math.min(row.quantity + 1, 99); else cart.push({ productId: id, quantity: 1 }); saveCart(); toast('Mahsulot savatchaga qo‘shildi.'); }
+function ensureModal() {
+  if (!$('#store-modal')) document.body.insertAdjacentHTML('beforeend', '<div class="store-modal" id="store-modal" aria-hidden="true"><section class="store-dialog" role="dialog" aria-modal="true"><button class="modal-close" aria-label="Yopish">×</button><div id="modal-content"></div></section></div>');
+  $('#store-modal').addEventListener('click', e => { if (e.target.id === 'store-modal' || e.target.closest('.modal-close')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+function openModal(html) { ensureModal(); $('#modal-content').innerHTML = html; $('#store-modal').classList.add('open'); $('#store-modal').setAttribute('aria-hidden', 'false'); }
+function closeModal() { const modal = $('#store-modal'); if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); } }
+function showCart() {
+  const lines = cart.map(item => { const p = products.find(row => Number(row.id) === item.productId); return p ? `<div class="cart-row"><div><b>${escapeHtml(p.name)}</b><small>${money(p.price)} × <button data-qty="${p.id}" data-step="-1">−</button> ${item.quantity} <button data-qty="${p.id}" data-step="1">+</button></small></div><strong>${money(p.price * item.quantity)}</strong><button class="remove-item" data-remove="${p.id}" aria-label="O‘chirish">×</button></div>` : ''; }).join('');
+  const total = cart.reduce((sum, item) => { const p = products.find(row => Number(row.id) === item.productId); return sum + (p ? Number(p.price) * item.quantity : 0); }, 0);
+  openModal(`<span class="eyebrow">SIZNING TANLOVINGIZ</span><h2>Savatcha</h2>${lines || '<p class="empty-state">Savatchangiz hozircha bo‘sh.</p>'}<div class="cart-total"><span>Jami</span><strong>${money(total)}</strong></div><button class="primary-btn checkout-btn" ${cart.length ? '' : 'disabled'}>Buyurtmani rasmiylashtirish</button>`);
+  $('#modal-content').querySelectorAll('[data-qty]').forEach(b => b.addEventListener('click', () => { const item = cart.find(i => i.productId === Number(b.dataset.qty)); if (item) item.quantity += Number(b.dataset.step); cart = cart.filter(i => i.quantity > 0); saveCart(); showCart(); }));
+  $('#modal-content').querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => { cart = cart.filter(i => i.productId !== Number(b.dataset.remove)); saveCart(); showCart(); }));
+  $('.checkout-btn')?.addEventListener('click', checkout);
+}
+function showAuth(mode = 'login') {
+  const register = mode === 'register';
+  openModal(`<span class="eyebrow">SHOPIFY HISOBI</span><h2>${register ? 'Hisob yarating' : 'Tizimga kiring'}</h2><form id="auth-form" class="auth-form">${register ? '<label>To‘liq ism<input name="fullName" autocomplete="name" required minlength="2"></label>' : ''}<label>Email<input name="email" type="email" autocomplete="email" required></label><label>Parol<input name="password" type="password" autocomplete="${register ? 'new-password' : 'current-password'}" required minlength="8"></label><p class="form-error" id="auth-error"></p><button class="primary-btn" type="submit">${register ? 'Ro‘yxatdan o‘tish' : 'Kirish'}</button></form><button class="text-button" id="auth-switch">${register ? 'Hisobingiz bormi? Kirish' : 'Yangi foydalanuvchimisiz? Ro‘yxatdan o‘tish'}</button>`);
+  $('#auth-switch').addEventListener('click', () => showAuth(register ? 'login' : 'register'));
+  $('#auth-form').addEventListener('submit', async e => { e.preventDefault(); const data = Object.fromEntries(new FormData(e.currentTarget)); const error = $('#auth-error'); try { const response = await fetch(`/api/auth/${register ? 'register' : 'login'}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); const result = await response.json(); if (!response.ok) throw new Error(result.error); auth = result; localStorage.setItem('online-store-auth', JSON.stringify(auth)); closeModal(); updateAccountButton(); toast('Xush kelibsiz!'); if (cart.length) showCart(); } catch (err) { error.textContent = err.message || 'Ulanishda xatolik.'; } });
+}
+function updateAccountButton() { const button = $('.login-btn'); if (button) { button.textContent = auth?.user?.full_name?.split(' ')[0] || 'Hisobga kirish'; button.href = '#'; button.onclick = e => { e.preventDefault(); auth ? (localStorage.removeItem('online-store-auth'), auth = null, updateAccountButton(), toast('Hisobdan chiqdingiz.')) : showAuth(); }; } }
+async function checkout() {
+  if (!auth?.token) return showAuth();
+  try { const response = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ items: cart }) }); const result = await response.json(); if (response.status === 401) { auth = null; localStorage.removeItem('online-store-auth'); updateAccountButton(); return showAuth(); } if (!response.ok) throw new Error(result.error); cart = []; saveCart(); openModal(`<div class="order-success">✦</div><h2>Buyurtma qabul qilindi!</h2><p>Buyurtma №${result.orderId} · ${money(result.total)}</p><button class="primary-btn" id="done-button">Davom etish</button>`); $('#done-button').addEventListener('click', closeModal); } catch (e) { toast(e.message || 'Buyurtmani yuborib bo‘lmadi.'); }
+}
+function wireAssistant() {
+  const panel = $('#chat-panel'); $('#ai-launcher')?.addEventListener('click', () => panel?.classList.toggle('open')); $('#chat-close')?.addEventListener('click', () => panel?.classList.remove('open')); $('#open-ai-promo')?.addEventListener('click', () => panel?.classList.add('open'));
+  const messages = $('#chat-messages');
+  function answer(question) { const q = question.toLowerCase(); const matches = products.filter(p => `${p.name} ${p.description || ''} ${p.category_name || ''}`.toLowerCase().includes(q.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').find(w => w.length > 3) || q)); const affordable = /under|below|less|40|arzon/.test(q) ? matches.filter(p => Number(p.price) <= 40) : matches; return affordable.length ? `Mana sizga mos mahsulotlar: ${affordable.slice(0,3).map(p => `${p.name} — ${money(p.price)}`).join(', ')}. Ularni katalogda topishingiz mumkin.` : 'Hozircha mos mahsulot topilmadi. Qidiruvda kategoriya yoki mahsulot nomini sinab ko‘ring.'; }
+  function send(text) { if (!messages || !text.trim()) return; messages.insertAdjacentHTML('beforeend', `<div class="message user-message"><div class="message-bubble">${escapeHtml(text)}</div></div><div class="message assistant-message"><div class="message-avatar">✦</div><div class="message-bubble">${escapeHtml(answer(text))}</div></div>`); messages.scrollTop = messages.scrollHeight; }
+  $('#chat-form')?.addEventListener('submit', e => { e.preventDefault(); const input = $('#chat-input'); send(input.value); input.value = ''; });
+  document.querySelectorAll('.quick-prompts [data-prompt]').forEach(b => b.addEventListener('click', () => send(b.dataset.prompt)));
+}
+async function init() {
+  updateCartCount(); updateAccountButton(); wireAssistant();
+  $('#cart-button')?.addEventListener('click', showCart); $('#product-search')?.addEventListener('input', renderProducts);
+  try { const [productResponse, categoryResponse] = await Promise.all([fetch('/api/products'), fetch('/api/categories')]); if (!productResponse.ok || !categoryResponse.ok) throw new Error('API so‘rovi bajarilmadi'); products = await productResponse.json(); categories = await categoryResponse.json(); renderCategories(); renderProducts(); }
+  catch (error) { console.error(error); const container = $('#products-list'); if (container) container.innerHTML = '<div class="empty-state">Mahsulotlarni yuklab bo‘lmadi. Server va MySQL ulanishini tekshiring.</div>'; }
+}
+document.addEventListener('DOMContentLoaded', init);
