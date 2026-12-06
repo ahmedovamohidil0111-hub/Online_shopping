@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -7,9 +7,16 @@ const jwt = require('jsonwebtoken');
 const db = require('./db');
 
 const app = express();
-const PORT = Number(process.env.PORT || 5000);
-const JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET) throw new Error('JWT_SECRET is missing from .env');
+const crypto = require('crypto');
+// 5000-port macOS'da AirPlay tomonidan band bo'ladi, shuning uchun 3000 ishlatiladi.
+const PORT = Number(process.env.PORT || 3000);
+let JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  // .env bo'lmasa server to'xtab qolmasligi uchun vaqtinchalik kalit yaratiladi.
+  // (Server qayta ishga tushganda foydalanuvchilar qaytadan kirishi kerak bo'ladi.)
+  JWT_SECRET = crypto.randomBytes(48).toString('hex');
+  console.warn('⚠  .env faylida JWT_SECRET topilmadi — vaqtinchalik kalit ishlatilmoqda. .env.example dan nusxa oling.');
+}
 
 app.disable('x-powered-by');
 app.use(cors());
@@ -117,7 +124,21 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ error: err.code === 'ER_DUP_ENTRY' ? 'Bu email allaqachon ro‘yxatdan o‘tgan.' : (status < 500 ? err.message : 'Serverda xatolik yuz berdi. Qayta urinib ko‘ring.') });
 });
 
-const server = app.listen(PORT, '0.0.0.0', () => console.log(`Do‘kon ishga tushdi: http://localhost:${PORT}`));
+const server = app.listen(PORT, () => console.log(`✔ Do‘kon ishga tushdi: http://localhost:${PORT}`));
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') console.error(`✖ ${PORT}-port band. .env faylida boshqa PORT yozing (masalan PORT=3001) yoki portni band qilgan dasturni yoping.`);
+  else console.error('✖ Serverni ishga tushirib bo‘lmadi:', err.message);
+  process.exit(1);
+});
+
+db.initDatabase()
+  .then(() => console.log(`✔ MySQL ulandi, "${db.DB_NAME}" bazasi tayyor.`))
+  .catch((err) => {
+    console.error(`✖ MySQL bilan bog‘lanib bo‘lmadi (${err.code || err.message}).`);
+    if (err.code === 'ECONNREFUSED') console.error('  → MySQL server ishlamayapti. MySQL (yoki XAMPP/OpenServer) ni ishga tushiring.');
+    else if (err.code === 'ER_ACCESS_DENIED_ERROR') console.error('  → Login/parol noto‘g‘ri. .env faylidagi DB_USER va DB_PASSWORD ni tekshiring.');
+    console.error('  Sayt ochiladi, lekin mahsulotlar MySQL ishlamaguncha ko‘rinmaydi.');
+  });
 async function shutdown() {
   server.close(() => db.end(() => process.exit(0)));
   setTimeout(() => process.exit(1), 8000).unref();
