@@ -58,3 +58,9 @@ public/        Frontend (index.html, style.css, app.js)
 Mahsulot fotosuratlari [Unsplash](https://unsplash.com) saytidan olingan
 ([Unsplash License](https://unsplash.com/license) — bepul foydalanish mumkin) va
 `public/images/products/` papkasida saqlangan, shuning uchun sayt internetsiz ham ishlaydi.
+
+Bazadagi mahsulotda rasm bo'lmasa yoki rasm manzili ochilmasa, sayt mahsulot nomiga qarab
+(o'zbek, ingliz yoki rus tilida: "krem", "futbolka", "noutbuk", "yostiq"...) mos rasmni o'zi tanlaydi.
+Nomga mos rasm topilmasa, kategoriyaning umumiy rasmi (Beauty, Clothing, Electronics, Home, Sports) ko'rsatiladi.
+O'z rasmingizni qo'yish uchun faylni `public/images/products/` ga joylab, `products.image` ustuniga
+`/images/products/fayl-nomi.jpg` deb yozing.
