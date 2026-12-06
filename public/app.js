@@ -52,7 +52,20 @@ async function checkout() {
 function wireAssistant() {
   const panel = $('#chat-panel'); $('#ai-launcher')?.addEventListener('click', () => panel?.classList.toggle('open')); $('#chat-close')?.addEventListener('click', () => panel?.classList.remove('open')); $('#open-ai-promo')?.addEventListener('click', () => panel?.classList.add('open'));
   const messages = $('#chat-messages');
-  function answer(question) { const q = question.toLowerCase(); const matches = products.filter(p => `${p.name} ${p.description || ''} ${p.category_name || ''}`.toLowerCase().includes(q.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').find(w => w.length > 3) || q)); const affordable = /under|below|less|40|arzon/.test(q) ? matches.filter(p => Number(p.price) <= 40) : matches; return affordable.length ? `Mana sizga mos mahsulotlar: ${affordable.slice(0,3).map(p => `${p.name} — ${money(p.price)}`).join(', ')}. Ularni katalogda topishingiz mumkin.` : 'Hozircha mos mahsulot topilmadi. Qidiruvda kategoriya yoki mahsulot nomini sinab ko‘ring.'; }
+  function answer(question) {
+    const q = question.toLowerCase();
+    const list = (items, intro) => items.length ? `${intro} ${items.slice(0, 3).map(p => `${p.name} — ${money(p.price)}`).join(', ')}. Ularni katalogda topishingiz mumkin.` : null;
+    const limit = q.match(/\d+(?:[.,]\d+)?/);
+    if (/under|below|less|cheap|arzon|gacha|dan past/.test(q) || limit) {
+      const max = limit ? Number(limit[0].replace(',', '.')) : 40;
+      return list(products.filter(p => Number(p.price) <= max).sort((a, b) => a.price - b.price), `${money(max)} gacha bo‘lgan mahsulotlar:`) || `${money(max)} gacha mahsulot topilmadi.`;
+    }
+    if (/popular|best|top|mashhur|ommabop/.test(q)) return list(products, 'Eng mashhur mahsulotlarimiz:');
+    if (/gift|present|sovg/.test(q)) return list(products.filter(p => /accessor|gadget/i.test(p.category_name || '')), 'Sovg‘a uchun ajoyib tanlovlar:') || list(products, 'Sovg‘a uchun tavsiyalar:');
+    const words = q.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w.length > 2);
+    const matches = products.filter(p => { const text = `${p.name} ${p.description || ''} ${p.category_name || ''}`.toLowerCase(); return words.some(w => text.includes(w)); });
+    return list(matches, 'Mana sizga mos mahsulotlar:') || 'Hozircha mos mahsulot topilmadi. Qidiruvda kategoriya yoki mahsulot nomini sinab ko‘ring.';
+  }
   function send(text) { if (!messages || !text.trim()) return; messages.insertAdjacentHTML('beforeend', `<div class="message user-message"><div class="message-bubble">${escapeHtml(text)}</div></div><div class="message assistant-message"><div class="message-avatar">✦</div><div class="message-bubble">${escapeHtml(answer(text))}</div></div>`); messages.scrollTop = messages.scrollHeight; }
   $('#chat-form')?.addEventListener('submit', e => { e.preventDefault(); const input = $('#chat-input'); send(input.value); input.value = ''; });
   document.querySelectorAll('.quick-prompts [data-prompt]').forEach(b => b.addEventListener('click', () => send(b.dataset.prompt)));
