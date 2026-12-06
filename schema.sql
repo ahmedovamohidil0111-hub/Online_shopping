@@ -67,7 +67,7 @@ INSERT IGNORE INTO products (id, name, description, price, image, category_id) V
   (8,  'Sunglasses',          'UV400 himoyali zamonaviy quyosh ko‘zoynagi.',             19.99, '/images/products/sunglasses.jpg', 3),
   (9,  'Travel Backpack',     'Noutbuk bo‘limi bor keng va mustahkam ryukzak.',          45.00, '/images/products/backpack.jpg', 3),
   (10, 'Power Bank 20000mAh', 'Ikki qurilmani bir vaqtda tez quvvatlaydi.',              29.99, '/images/products/power-bank.jpg', 4),
-  (11, 'Gaming Headset',      'Mikrofonli, surround ovozli o‘yin quloqchini.',           54.90, '/images/products/headset.jpg', 4),
+  (11, 'Gaming Headset',      'Yumshoq yostiqchali, surround ovozli o‘yin quloqchini.',           54.90, '/images/products/headset.jpg', 4),
   (12, 'Mechanical Keyboard', 'RGB yoritgichli mexanik klaviatura.',                     69.00, '/images/products/keyboard.jpg', 4);
 
 -- Avval rasmsiz (yoki SVG rasm bilan) yaratilgan namuna mahsulotlarga fotosurat biriktirish
@@ -83,3 +83,6 @@ UPDATE products SET image = '/images/products/backpack.jpg' WHERE id = 9 AND nam
 UPDATE products SET image = '/images/products/power-bank.jpg' WHERE id = 10 AND name = 'Power Bank 20000mAh' AND (image IS NULL OR image LIKE '/images/products/%.svg');
 UPDATE products SET image = '/images/products/headset.jpg' WHERE id = 11 AND name = 'Gaming Headset' AND (image IS NULL OR image LIKE '/images/products/%.svg');
 UPDATE products SET image = '/images/products/keyboard.jpg' WHERE id = 12 AND name = 'Mechanical Keyboard' AND (image IS NULL OR image LIKE '/images/products/%.svg');
+
+-- Quloqchin tavsifini rasmga moslash
+UPDATE products SET description = 'Yumshoq yostiqchali, surround ovozli o‘yin quloqchini.' WHERE id = 11 AND name = 'Gaming Headset' AND description = 'Mikrofonli, surround ovozli o‘yin quloqchini.';
