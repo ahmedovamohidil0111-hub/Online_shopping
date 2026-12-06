@@ -1,61 +1,395 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Shopping</title>
+
+    <title>SHOPIFY | Premium Online Store</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
 </head>
+
 <body>
 
-    <header>
-        <h1>SHOPIFY</h1>
-        <nav>
-            <a href="#">Home</a>
-            <a href="#products">Products</a>
-            <a href="#">Categories</a>
-            <a href="#">Cart 🛒</a>
-            <a href="#">Login</a>
-        </nav>
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="#" class="logo">
+                SHOP<span>IFY.</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#products">Products</a>
+                <a href="#categories">Categories</a>
+                <a href="#footer">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <button class="cart-link" id="cart-button">
+                    🛒 Cart
+                    <span id="cart-count">0</span>
+                </button>
+
+                <a href="#products" class="login-btn">
+                    Shop Now
+                </a>
+
+            </div>
+
+        </div>
+
     </header>
 
-    <section class="hero">
-        <h2>Discover Your Style</h2>
-        <p>Find the best products at amazing prices.</p>
-        <button onclick="showProducts()">Shop Now</button>
-    </section>
 
-    <section class="products" id="products">
-        <h2>Our Products</h2>
-        <div class="product-list">
-            <div class="product-card">
-                <div class="product-image">👟</div>
-                <h3>Sport Shoes</h3>
-                <p>$45.00</p>
-                <button>Add to Cart</button>
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="hero-label">
+                        NEW COLLECTION 2026
+                    </span>
+
+                    <h1>
+                        Discover Your
+                        <br>
+                        <span>Perfect Style.</span>
+                    </h1>
+
+                    <p>
+                        Explore premium products, modern designs
+                        and amazing prices — all in one place.
+                    </p>
+
+                    <a href="#products" class="primary-btn">
+                        Explore Products →
+                    </a>
+
+                    <div class="hero-note">
+                        ✦ Premium quality · Smart shopping
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <div class="hero-orbit"></div>
+
+                    <div class="hero-circle">
+                        <small>SHOP</small>
+                        <strong>SMART.</strong>
+                        <span>YOUR STYLE, YOUR WAY</span>
+                    </div>
+
+                    <div class="floating-tag tag-one">
+                        ✦ New arrivals
+                    </div>
+
+                    <div class="floating-tag tag-two">
+                        AI Shopping Assistant
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="product-card">
-                <div class="product-image">⌚</div>
-                <h3>Smart Watch</h3>
-                <p>$65.00</p>
-                <button>Add to Cart</button>
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories container"
+                 id="categories">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">EXPLORE</span>
+
+                <h2>Shop by Category</h2>
+
+                <p>
+                    Find exactly what you are looking for.
+                </p>
+
             </div>
 
-            <div class="product-card">
-                <div class="product-image">🎧</div>
-                <h3>Headphones</h3>
-                <p>$35.00</p>
-                <button>Add to Cart</button>
+
+            <div class="category-list">
+
+                <button class="category-card"
+                        data-category="Fashion">
+
+                    <span>👟</span>
+                    <h3>Fashion</h3>
+                    <small>Style for every day</small>
+
+                </button>
+
+
+                <button class="category-card"
+                        data-category="Electronics">
+
+                    <span>⌚</span>
+                    <h3>Electronics</h3>
+                    <small>Smart essentials</small>
+
+                </button>
+
+
+                <button class="category-card"
+                        data-category="Accessories">
+
+                    <span>👜</span>
+                    <h3>Accessories</h3>
+                    <small>Complete your look</small>
+
+                </button>
+
+
+                <button class="category-card"
+                        data-category="Gadgets">
+
+                    <span>🎧</span>
+                    <h3>Gadgets</h3>
+                    <small>Modern technology</small>
+
+                </button>
+
             </div>
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+        <section class="products-section" id="products">
+
+            <div class="container">
+
+                <div class="products-heading">
+
+                    <div class="section-heading">
+
+                        <span class="eyebrow">
+                            OUR COLLECTION
+                        </span>
+
+                        <h2>Featured Products</h2>
+
+                        <p>
+                            Find your favorites from our latest collection.
+                        </p>
+
+                    </div>
+
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="product-search"
+                            placeholder="Search products..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div id="products-list" class="product-list">
+
+                    <p class="loading">
+                        Loading products...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI PROMOTION -->
+        <section class="ai-promo">
+
+            <div class="container ai-promo-inner">
+
+                <div>
+
+                    <span class="eyebrow">
+                        SHOP SMARTER
+                    </span>
+
+                    <h2>
+                        Not sure what to choose?
+                    </h2>
+
+                    <p>
+                        Let our AI assistant help you find
+                        the perfect product.
+                    </p>
+
+                </div>
+
+
+                <button class="primary-btn"
+                        id="open-ai-promo">
+
+                    Talk to AI Assistant ↗
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer id="footer">
+
+        <div class="container footer-content">
+
+            <a href="#" class="logo">
+                SHOP<span>IFY.</span>
+            </a>
+
+            <p>
+                Quality products. Better prices. Better shopping.
+            </p>
+
+            <p>
+                © 2026 SHOPIFY. All rights reserved.
+            </p>
+
         </div>
-    </section>
 
-    <footer>
-        <p>© 2026 SHOPIFY. All rights reserved.</p>
     </footer>
 
+
+    <!-- AI CHAT BUTTON -->
+    <button class="ai-launcher" id="ai-launcher">
+
+        <span class="ai-launcher-icon">✦</span>
+
+        <span>Ask AI</span>
+
+        <i></i>
+
+    </button>
+
+
+    <!-- AI CHAT WINDOW -->
+    <section class="chat-panel" id="chat-panel">
+
+        <div class="chat-header">
+
+            <div class="ai-avatar">✦</div>
+
+            <div class="chat-title">
+
+                <strong>SHOPIFY AI</strong>
+
+                <span>
+                    <i></i> Online Shopping Assistant
+                </span>
+
+            </div>
+
+            <button class="chat-close"
+                    id="chat-close">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="chat-messages" id="chat-messages">
+
+            <div class="message assistant-message">
+
+                <div class="message-avatar">✦</div>
+
+                <div class="message-bubble">
+
+                    Hello! 👋 Welcome to SHOPIFY.
+
+                    I'm your personal AI shopping assistant.
+
+                    Tell me what you need and I'll help
+                    you find the perfect product!
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="quick-prompts">
+
+            <button data-prompt="Recommend a product under $40.">
+                Under $40
+            </button>
+
+            <button data-prompt="Show me popular products.">
+                Popular products
+            </button>
+
+            <button data-prompt="Help me choose a gift.">
+                Gift ideas
+            </button>
+
+        </div>
+
+
+        <form class="chat-form" id="chat-form">
+
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask me anything..."
+                maxlength="1200"
+                required
+            >
+
+            <button type="submit" id="chat-send">
+                ➤
+            </button>
+
+        </form>
+
+
+        <p class="chat-disclaimer">
+            AI can make mistakes. Check product details before purchasing.
+        </p>
+
+    </section>
+
+
+    <div class="toast" id="toast"></div>
+
+
     <script src="app.js"></script>
+
 </body>
 </html>
