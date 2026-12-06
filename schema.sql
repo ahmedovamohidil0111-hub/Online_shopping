@@ -57,15 +57,29 @@ INSERT IGNORE INTO categories (id, name) VALUES
   (4, 'Gadgets');
 
 INSERT IGNORE INTO products (id, name, description, price, image, category_id) VALUES
-  (1,  'Classic Sneakers',    'Kundalik kiyish uchun qulay va yengil krossovka.',        49.99, NULL, 1),
-  (2,  'Denim Jacket',        'Zamonaviy bichimdagi klassik jinsi kurtka.',              59.90, NULL, 1),
-  (3,  'Cotton T-Shirt',      '100% paxtadan tikilgan oddiy futbolka.',                  14.50, NULL, 1),
-  (4,  'Smart Watch',         'Yurak urishi, qadamlar va bildirishnomalarni kuzatadi.',  89.00, NULL, 2),
-  (5,  'Wireless Earbuds',    'Shovqinni kamaytiruvchi simsiz quloqchinlar.',            39.99, NULL, 2),
-  (6,  'Bluetooth Speaker',   'Suvga chidamli, 12 soat ishlaydigan ixcham karnay.',      34.00, NULL, 2),
-  (7,  'Leather Wallet',      'Tabiiy charmdan tayyorlangan hamyon.',                    24.90, NULL, 3),
-  (8,  'Sunglasses',          'UV400 himoyali zamonaviy quyosh ko‘zoynagi.',             19.99, NULL, 3),
-  (9,  'Travel Backpack',     'Noutbuk bo‘limi bor keng va mustahkam ryukzak.',          45.00, NULL, 3),
-  (10, 'Power Bank 20000mAh', 'Ikki qurilmani bir vaqtda tez quvvatlaydi.',              29.99, NULL, 4),
-  (11, 'Gaming Headset',      'Mikrofonli, surround ovozli o‘yin quloqchini.',           54.90, NULL, 4),
-  (12, 'Mechanical Keyboard', 'RGB yoritgichli mexanik klaviatura.',                     69.00, NULL, 4);
+  (1,  'Classic Sneakers',    'Kundalik kiyish uchun qulay va yengil krossovka.',        49.99, '/images/products/sneakers.svg', 1),
+  (2,  'Denim Jacket',        'Zamonaviy bichimdagi klassik jinsi kurtka.',              59.90, '/images/products/denim-jacket.svg', 1),
+  (3,  'Cotton T-Shirt',      '100% paxtadan tikilgan oddiy futbolka.',                  14.50, '/images/products/tshirt.svg', 1),
+  (4,  'Smart Watch',         'Yurak urishi, qadamlar va bildirishnomalarni kuzatadi.',  89.00, '/images/products/smart-watch.svg', 2),
+  (5,  'Wireless Earbuds',    'Shovqinni kamaytiruvchi simsiz quloqchinlar.',            39.99, '/images/products/earbuds.svg', 2),
+  (6,  'Bluetooth Speaker',   'Suvga chidamli, 12 soat ishlaydigan ixcham karnay.',      34.00, '/images/products/speaker.svg', 2),
+  (7,  'Leather Wallet',      'Tabiiy charmdan tayyorlangan hamyon.',                    24.90, '/images/products/wallet.svg', 3),
+  (8,  'Sunglasses',          'UV400 himoyali zamonaviy quyosh ko‘zoynagi.',             19.99, '/images/products/sunglasses.svg', 3),
+  (9,  'Travel Backpack',     'Noutbuk bo‘limi bor keng va mustahkam ryukzak.',          45.00, '/images/products/backpack.svg', 3),
+  (10, 'Power Bank 20000mAh', 'Ikki qurilmani bir vaqtda tez quvvatlaydi.',              29.99, '/images/products/power-bank.svg', 4),
+  (11, 'Gaming Headset',      'Mikrofonli, surround ovozli o‘yin quloqchini.',           54.90, '/images/products/headset.svg', 4),
+  (12, 'Mechanical Keyboard', 'RGB yoritgichli mexanik klaviatura.',                     69.00, '/images/products/keyboard.svg', 4);
+
+-- Avval rasmsiz yaratilgan namuna mahsulotlarga rasm biriktirish
+UPDATE products SET image = '/images/products/sneakers.svg' WHERE id = 1 AND name = 'Classic Sneakers' AND image IS NULL;
+UPDATE products SET image = '/images/products/denim-jacket.svg' WHERE id = 2 AND name = 'Denim Jacket' AND image IS NULL;
+UPDATE products SET image = '/images/products/tshirt.svg' WHERE id = 3 AND name = 'Cotton T-Shirt' AND image IS NULL;
+UPDATE products SET image = '/images/products/smart-watch.svg' WHERE id = 4 AND name = 'Smart Watch' AND image IS NULL;
+UPDATE products SET image = '/images/products/earbuds.svg' WHERE id = 5 AND name = 'Wireless Earbuds' AND image IS NULL;
+UPDATE products SET image = '/images/products/speaker.svg' WHERE id = 6 AND name = 'Bluetooth Speaker' AND image IS NULL;
+UPDATE products SET image = '/images/products/wallet.svg' WHERE id = 7 AND name = 'Leather Wallet' AND image IS NULL;
+UPDATE products SET image = '/images/products/sunglasses.svg' WHERE id = 8 AND name = 'Sunglasses' AND image IS NULL;
+UPDATE products SET image = '/images/products/backpack.svg' WHERE id = 9 AND name = 'Travel Backpack' AND image IS NULL;
+UPDATE products SET image = '/images/products/power-bank.svg' WHERE id = 10 AND name = 'Power Bank 20000mAh' AND image IS NULL;
+UPDATE products SET image = '/images/products/headset.svg' WHERE id = 11 AND name = 'Gaming Headset' AND image IS NULL;
+UPDATE products SET image = '/images/products/keyboard.svg' WHERE id = 12 AND name = 'Mechanical Keyboard' AND image IS NULL;
