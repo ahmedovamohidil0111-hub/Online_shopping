@@ -145,6 +145,7 @@ async function connectDatabase() {
     await db.initDatabase();
     dbReady = true;
     console.log(`✔ MySQL ulandi, "${db.DB_NAME}" bazasi tayyor.`);
+    openBrowser();
   } catch (err) {
     const code = err.code || err.message;
     if (code !== lastDbError) {
@@ -157,14 +158,27 @@ async function connectDatabase() {
   }
 }
 
+// start.bat orqali ishga tushirilganda (OPEN_BROWSER=1) sayt brauzerda avtomatik ochiladi.
+let siteUrl = '';
+let browserOpened = false;
+function openBrowser() {
+  if (browserOpened || !siteUrl || process.env.OPEN_BROWSER !== '1') return;
+  browserOpened = true;
+  const { exec } = require('child_process');
+  const command = process.platform === 'win32' ? `start "" "${siteUrl}"` : process.platform === 'darwin' ? `open "${siteUrl}"` : `xdg-open "${siteUrl}"`;
+  exec(command, () => {});
+}
+
 // Port band bo'lsa keyingi bo'sh portni topadi (3000 → 3001 → ...).
 let server;
 function startServer(port, attemptsLeft = 10) {
   server = app.listen(port);
   server.once('listening', () => {
     if (port !== PORT) console.warn(`⚠  ${PORT}-port band edi (boshqa dastur yoki eski server ishlayapti), ${port}-port ishlatildi.`);
-    console.log(`✔ Do‘kon ishga tushdi: http://localhost:${port}   ← brauzerda shu manzilni oching`);
+    siteUrl = `http://localhost:${port}`;
+    console.log(`✔ Do‘kon ishga tushdi: ${siteUrl}   ← brauzerda shu manzilni oching`);
     connectDatabase();
+    setTimeout(openBrowser, 6000).unref(); // baza ulanmasa ham 6 soniyadan keyin ochiladi (sayt sababini ko'rsatadi)
   });
   server.once('error', (err) => {
     if (err.code === 'EADDRINUSE' && attemptsLeft > 0) return startServer(port + 1, attemptsLeft - 1);
