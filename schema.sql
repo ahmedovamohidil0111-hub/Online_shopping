@@ -49,7 +49,9 @@ CREATE TABLE IF NOT EXISTS order_items (
   CONSTRAINT fk_items_product FOREIGN KEY (product_id) REFERENCES products(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Namuna ma'lumotlar (INSERT IGNORE: qayta ishga tushirilganda takrorlanmaydi)
+-- @namuna-boshlanishi
+-- Namuna ma'lumotlar (INSERT IGNORE: qayta ishga tushirilganda takrorlanmaydi).
+-- data/products.sql mavjud bo'lsa, server bu qismni o'tkazib, o'sha fayldagi mahsulotlarni yuklaydi.
 INSERT IGNORE INTO categories (id, name) VALUES
   (1, 'Fashion'),
   (2, 'Electronics'),
@@ -86,3 +88,4 @@ UPDATE products SET image = '/images/products/keyboard.jpg' WHERE id = 12 AND na
 
 -- Quloqchin tavsifini rasmga moslash
 UPDATE products SET description = 'Yumshoq yostiqchali, surround ovozli o‘yin quloqchini.' WHERE id = 11 AND name = 'Gaming Headset' AND description = 'Mikrofonli, surround ovozli o‘yin quloqchini.';
+-- @namuna-oxiri
