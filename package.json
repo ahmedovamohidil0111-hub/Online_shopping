@@ -4,6 +4,7 @@
   "description": "SHOPIFY — Node.js, Express va MySQL asosidagi online do'kon",
   "main": "server.js",
   "scripts": {
+    "prestart": "node scripts/ensure-deps.js",
     "start": "node server.js",
     "dev": "nodemon server.js",
     "export-data": "node scripts/export-data.js"
