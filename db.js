@@ -2,6 +2,7 @@ require('dotenv').config({ quiet: true });
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2');
+const mysqlPromise = require('mysql2/promise');
 
 const config = {
   host: process.env.DB_HOST || '127.0.0.1',
@@ -25,7 +26,8 @@ const db = mysql.createPool({
 // Bazani (agar yo'q bo'lsa) yaratadi va schema.sql dagi jadvallar hamda namuna
 // ma'lumotlarni yuklaydi. Har ishga tushganda xavfsiz: IF NOT EXISTS / INSERT IGNORE.
 async function initDatabase() {
-  const connection = await mysql.createConnection({ ...config, multipleStatements: true }).promise();
+  // mysql2/promise ulanishni kutadi: parol noto'g'ri yoki MySQL o'chiq bo'lsa darhol xato qaytaradi.
+  const connection = await mysqlPromise.createConnection({ ...config, multipleStatements: true, connectTimeout: 8000 });
   try {
     await connection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME.replace(/`/g, '')}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
     await connection.changeUser({ database: DB_NAME });

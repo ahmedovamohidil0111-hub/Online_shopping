@@ -120,26 +120,62 @@ app.post('/api/orders', requireAuth, asyncRoute(async (req, res) => {
 app.use('/api', (_req, res) => res.status(404).json({ error: 'API manzili topilmadi.' }));
 app.use((err, _req, res, _next) => {
   console.error('Request failed:', err.code || err.message);
+  if (DB_DOWN_CODES.has(err.code)) return res.status(503).json({ error: `Ma’lumotlar bazasiga ulanib bo‘lmadi: ${dbHint(err)}` });
   const status = err.status || (err.code === 'ER_DUP_ENTRY' ? 409 : 500);
   res.status(status).json({ error: err.code === 'ER_DUP_ENTRY' ? 'Bu email allaqachon ro‘yxatdan o‘tgan.' : (status < 500 ? err.message : 'Serverda xatolik yuz berdi. Qayta urinib ko‘ring.') });
 });
 
-const server = app.listen(PORT, () => console.log(`✔ Do‘kon ishga tushdi: http://localhost:${PORT}`));
-server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') console.error(`✖ ${PORT}-port band. .env faylida boshqa PORT yozing (masalan PORT=3001) yoki portni band qilgan dasturni yoping.`);
-  else console.error('✖ Serverni ishga tushirib bo‘lmadi:', err.message);
-  process.exit(1);
-});
+const DB_DOWN_CODES = new Set(['ECONNREFUSED', 'ER_ACCESS_DENIED_ERROR', 'ER_BAD_DB_ERROR', 'ETIMEDOUT', 'ENOTFOUND', 'PROTOCOL_CONNECTION_LOST', 'ER_NO_SUCH_TABLE', 'EHOSTUNREACH']);
+function dbHint(err) {
+  switch (err.code) {
+    case 'ECONNREFUSED': return 'MySQL server ishlamayapti. XAMPP Control Panel’da MySQL → Start ni bosing.';
+    case 'ER_ACCESS_DENIED_ERROR': return 'Login/parol noto‘g‘ri. .env faylidagi DB_USER va DB_PASSWORD ni tekshiring (XAMPP’da parol odatda bo‘sh).';
+    case 'ER_BAD_DB_ERROR': return `"${db.DB_NAME}" bazasi topilmadi. .env faylidagi DB_NAME ni tekshiring.`;
+    case 'ENOTFOUND': case 'ETIMEDOUT': case 'EHOSTUNREACH': return '.env faylidagi DB_HOST va DB_PORT ni tekshiring (odatda 127.0.0.1 va 3306).';
+    default: return 'MySQL sozlamalarini (.env) tekshiring.';
+  }
+}
 
-db.initDatabase()
-  .then(() => console.log(`✔ MySQL ulandi, "${db.DB_NAME}" bazasi tayyor.`))
-  .catch((err) => {
-    console.error(`✖ MySQL bilan bog‘lanib bo‘lmadi (${err.code || err.message}).`);
-    if (err.code === 'ECONNREFUSED') console.error('  → MySQL server ishlamayapti. MySQL (yoki XAMPP/OpenServer) ni ishga tushiring.');
-    else if (err.code === 'ER_ACCESS_DENIED_ERROR') console.error('  → Login/parol noto‘g‘ri. .env faylidagi DB_USER va DB_PASSWORD ni tekshiring.');
-    console.error('  Sayt ochiladi, lekin mahsulotlar MySQL ishlamaguncha ko‘rinmaydi.');
+// Bazaga ulanish: muvaffaqiyatsiz bo'lsa har 5 soniyada qayta urinadi,
+// shuning uchun MySQL keyinroq yoqilsa ham serverni qayta ishga tushirish shart emas.
+let dbReady = false;
+let lastDbError = '';
+async function connectDatabase() {
+  try {
+    await db.initDatabase();
+    dbReady = true;
+    console.log(`✔ MySQL ulandi, "${db.DB_NAME}" bazasi tayyor.`);
+  } catch (err) {
+    const code = err.code || err.message;
+    if (code !== lastDbError) {
+      console.error(`✖ MySQL bilan bog‘lanib bo‘lmadi (${code}).`);
+      console.error(`  → ${dbHint(err)}`);
+      console.error('  Server har 5 soniyada qayta ulanishga urinadi...');
+      lastDbError = code;
+    }
+    setTimeout(connectDatabase, 5000).unref();
+  }
+}
+
+// Port band bo'lsa keyingi bo'sh portni topadi (3000 → 3001 → ...).
+let server;
+function startServer(port, attemptsLeft = 10) {
+  server = app.listen(port);
+  server.once('listening', () => {
+    if (port !== PORT) console.warn(`⚠  ${PORT}-port band edi (boshqa dastur yoki eski server ishlayapti), ${port}-port ishlatildi.`);
+    console.log(`✔ Do‘kon ishga tushdi: http://localhost:${port}   ← brauzerda shu manzilni oching`);
+    connectDatabase();
   });
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE' && attemptsLeft > 0) return startServer(port + 1, attemptsLeft - 1);
+    console.error('✖ Serverni ishga tushirib bo‘lmadi:', err.message);
+    process.exit(1);
+  });
+}
+startServer(PORT);
+
 async function shutdown() {
+  if (!server) process.exit(0);
   server.close(() => db.end(() => process.exit(0)));
   setTimeout(() => process.exit(1), 8000).unref();
 }
