@@ -149,7 +149,24 @@ function wireAssistant() {
 async function init() {
   updateCartCount(); updateAccountButton(); wireAssistant();
   $('#cart-button')?.addEventListener('click', showCart); $('#product-search')?.addEventListener('input', renderProducts);
-  try { const [productResponse, categoryResponse] = await Promise.all([fetch('/api/products'), fetch('/api/categories')]); if (!productResponse.ok || !categoryResponse.ok) throw new Error('API so‘rovi bajarilmadi'); products = await productResponse.json(); categories = await categoryResponse.json(); renderCategories(); renderProducts(); }
-  catch (error) { console.error(error); const container = $('#products-list'); if (container) container.innerHTML = '<div class="empty-state">Mahsulotlarni yuklab bo‘lmadi. Server va MySQL ulanishini tekshiring.</div>'; }
+  await loadCatalog();
+}
+async function loadCatalog() {
+  try {
+    const [productResponse, categoryResponse] = await Promise.all([fetch('/api/products'), fetch('/api/categories')]);
+    if (!productResponse.ok || !categoryResponse.ok) {
+      const body = await (productResponse.ok ? categoryResponse : productResponse).json().catch(() => ({}));
+      throw new Error(body.error || 'API so‘rovi bajarilmadi');
+    }
+    products = await productResponse.json(); categories = await categoryResponse.json(); renderCategories(); renderProducts();
+  } catch (error) {
+    console.error(error);
+    const container = $('#products-list');
+    const reason = error instanceof TypeError ? 'Server ishlamayapti. Terminalda npm start ni ishga tushiring.' : error.message;
+    if (container) {
+      container.innerHTML = `<div class="empty-state">Mahsulotlarni yuklab bo‘lmadi.<br><small>${escapeHtml(reason)}</small><br><br><button class="add-button" id="retry-load">Qayta urinish</button></div>`;
+      $('#retry-load')?.addEventListener('click', () => { container.innerHTML = '<p class="loading">Yuklanmoqda...</p>'; loadCatalog(); });
+    }
+  }
 }
 document.addEventListener('DOMContentLoaded', init);
