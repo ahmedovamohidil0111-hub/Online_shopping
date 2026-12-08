@@ -13,8 +13,14 @@
     "type": "git",
     "url": "git+https://github.com/ahmedovamohidil0111-hub/Online_shopping.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "online-shop",
+    "e-commerce",
+    "express",
+    "mysql",
+    "uzbekistan"
+  ],
+  "author": "ahmedovamohidil0111-hub",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
@@ -22,6 +28,7 @@
   },
   "homepage": "https://github.com/ahmedovamohidil0111-hub/Online_shopping#readme",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -34,5 +41,9 @@
   },
   "engines": {
     "node": ">=18"
-  }
+  },
+  "contributors": [
+    "ahmedovamohidil0111-hub (Backend, ma'lumotlar bazasi, teamlead)",
+    "250022-dotcom (Frontend)"
+  ]
 }
