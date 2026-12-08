@@ -1,395 +1,596 @@
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="uz" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SHOPIFY | Premium Online Store</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SHOPIFY — aqlli xarid</title>
+  <meta name="description" content="SHOPIFY — kiyim, elektronika, aksessuar, go‘zallik, uy va sport mahsulotlari. Tez yetkazib berish, qulay to‘lov va 14 kun ichida qaytarish.">
+  <meta name="theme-color" content="#f4f5fb" id="meta-theme-color">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SHOPIFY — aqlli xarid">
+  <meta property="og:description" content="O‘zingizga mosini toping: sifatli mahsulotlar, chegirmalar va tez yetkazib berish.">
+  <meta property="og:image" content="/images/products/category-electronics.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script>
+    // Tema sahifa chizilishidan oldin qo'llanadi (oq/qora "miltillash" bo'lmasligi uchun).
+    (function () {
+      var mode = 'system';
+      try { mode = JSON.parse(localStorage.getItem('shop-theme')) || 'system'; } catch (e) {}
+      var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme-mode', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="search.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 
 <body>
+  <!-- Ikonkalar to'plami -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.6 12 20l-7.5-7.4A4.9 4.9 0 0 1 12 6.3a4.9 4.9 0 0 1 7.5 6.3Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-catalog" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 4h18l-1 6H4L3 4Z"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  </svg>
 
-    <!-- HEADER -->
-    <header class="header">
+  <a class="skip-link" href="#main">Asosiy qismga o‘tish</a>
 
-        <div class="container navbar">
+  <!-- E'lon paneli -->
+  <div class="announce" id="announce" hidden>
+    <div class="container announce-inner">
+      <span class="announce-dot" aria-hidden="true"></span>
+      <p id="announce-text">Tez yetkazib berish va 14 kun ichida qaytarish</p>
+      <a href="#deals" class="announce-link">Chegirmalarni ko‘rish <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      <button class="announce-close" id="announce-close" type="button" aria-label="E’lonni yopish"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
 
-            <a href="#" class="logo">
-                SHOP<span>IFY.</span>
-            </a>
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container header-row">
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Menyuni ochish" aria-controls="drawer-menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
 
-            <nav class="nav-links">
-                <a href="#">Home</a>
-                <a href="#products">Products</a>
-                <a href="#categories">Categories</a>
-                <a href="#footer">Contact</a>
-            </nav>
+      <a href="#top" class="logo" aria-label="SHOPIFY — bosh sahifa">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-text">SHOP<span>IFY</span></span>
+      </a>
 
-            <div class="nav-actions">
+      <!-- Katalog: barcha bo'limlar, mashhur mahsulotlar va tezkor havolalar bitta menyuda -->
+      <div class="nav-dropdown catalog-nav">
+        <button class="catalog-btn" type="button" id="catalog-toggle" aria-expanded="false" aria-controls="mega-menu">
+          <svg class="icon icon-open"><use href="#i-grid"/></svg><svg class="icon icon-close"><use href="#i-x"/></svg><span>Katalog</span>
+        </button>
+        <div class="mega-menu" id="mega-menu" hidden>
+          <div class="mega-cats" id="mega-categories"></div>
+          <div class="mega-panel" id="mega-panel"></div>
+        </div>
+      </div>
 
-                <button class="cart-link" id="cart-button">
-                    🛒 Cart
-                    <span id="cart-count">0</span>
-                </button>
+      <form class="header-search" id="header-search" role="search" autocomplete="off">
+        <svg class="icon search-icon"><use href="#i-search"/></svg>
+        <input type="search" id="search-input" name="q" placeholder="Mahsulot, kategoriya qidiring…" aria-label="Mahsulot qidirish"
+               role="combobox" aria-expanded="false" aria-controls="search-suggest" aria-autocomplete="list">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <div class="search-suggest" id="search-suggest" role="listbox" hidden></div>
+      </form>
 
-                <a href="#products" class="login-btn">
-                    Shop Now
-                </a>
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" id="search-toggle" type="button" aria-label="Qidiruv">
+          <svg class="icon"><use href="#i-search"/></svg>
+        </button>
 
+        <div class="dropdown" id="settings-dropdown">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ko‘rinish rejimi va valyuta" aria-expanded="false" aria-controls="settings-menu">
+            <svg class="icon theme-icon-light"><use href="#i-sun"/></svg>
+            <svg class="icon theme-icon-dark"><use href="#i-moon"/></svg>
+          </button>
+          <div class="dropdown-menu settings-menu" id="settings-menu" hidden>
+            <p class="dropdown-label">Ko‘rinish rejimi</p>
+            <div class="segmented" role="group" aria-label="Ko‘rinish rejimi">
+              <button type="button" data-theme-set="light"><svg class="icon icon-sm"><use href="#i-sun"/></svg>Yorug‘</button>
+              <button type="button" data-theme-set="dark"><svg class="icon icon-sm"><use href="#i-moon"/></svg>Qorong‘i</button>
+              <button type="button" data-theme-set="system"><svg class="icon icon-sm"><use href="#i-monitor"/></svg>Tizim</button>
             </div>
-
+            <p class="dropdown-label">Valyuta</p>
+            <div class="segmented" role="group" aria-label="Valyuta">
+              <button type="button" data-currency-set="UZS">So‘m</button>
+              <button type="button" data-currency-set="USD">Dollar ($)</button>
+            </div>
+            <p class="dropdown-note" id="rate-note"></p>
+            <button class="btn btn-soft btn-sm btn-block install-btn" type="button" data-action="install" hidden><svg class="icon icon-sm"><use href="#i-download"/></svg> Ilovani o‘rnatish</button>
+          </div>
         </div>
 
-    </header>
-
-
-    <main>
-
-        <!-- HERO SECTION -->
-        <section class="hero">
-
-            <div class="container hero-content">
-
-                <div class="hero-text">
-
-                    <span class="hero-label">
-                        NEW COLLECTION 2026
-                    </span>
-
-                    <h1>
-                        Discover Your
-                        <br>
-                        <span>Perfect Style.</span>
-                    </h1>
-
-                    <p>
-                        Explore premium products, modern designs
-                        and amazing prices — all in one place.
-                    </p>
-
-                    <a href="#products" class="primary-btn">
-                        Explore Products →
-                    </a>
-
-                    <div class="hero-note">
-                        ✦ Premium quality · Smart shopping
-                    </div>
-
-                </div>
-
-
-                <div class="hero-visual">
-
-                    <div class="hero-orbit"></div>
-
-                    <div class="hero-circle">
-                        <small>SHOP</small>
-                        <strong>SMART.</strong>
-                        <span>YOUR STYLE, YOUR WAY</span>
-                    </div>
-
-                    <div class="floating-tag tag-one">
-                        ✦ New arrivals
-                    </div>
-
-                    <div class="floating-tag tag-two">
-                        AI Shopping Assistant
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CATEGORIES -->
-        <section class="categories container"
-                 id="categories">
-
-            <div class="section-heading">
-
-                <span class="eyebrow">EXPLORE</span>
-
-                <h2>Shop by Category</h2>
-
-                <p>
-                    Find exactly what you are looking for.
-                </p>
-
-            </div>
-
-
-            <div class="category-list">
-
-                <button class="category-card"
-                        data-category="Fashion">
-
-                    <span>👟</span>
-                    <h3>Fashion</h3>
-                    <small>Style for every day</small>
-
-                </button>
-
-
-                <button class="category-card"
-                        data-category="Electronics">
-
-                    <span>⌚</span>
-                    <h3>Electronics</h3>
-                    <small>Smart essentials</small>
-
-                </button>
-
-
-                <button class="category-card"
-                        data-category="Accessories">
-
-                    <span>👜</span>
-                    <h3>Accessories</h3>
-                    <small>Complete your look</small>
-
-                </button>
-
-
-                <button class="category-card"
-                        data-category="Gadgets">
-
-                    <span>🎧</span>
-                    <h3>Gadgets</h3>
-                    <small>Modern technology</small>
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- PRODUCTS -->
-        <section class="products-section" id="products">
-
-            <div class="container">
-
-                <div class="products-heading">
-
-                    <div class="section-heading">
-
-                        <span class="eyebrow">
-                            OUR COLLECTION
-                        </span>
-
-                        <h2>Featured Products</h2>
-
-                        <p>
-                            Find your favorites from our latest collection.
-                        </p>
-
-                    </div>
-
-
-                    <div class="search-box">
-
-                        <span>⌕</span>
-
-                        <input
-                            type="search"
-                            id="product-search"
-                            placeholder="Search products..."
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <div id="products-list" class="product-list">
-
-                    <p class="loading">
-                        Loading products...
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- AI PROMOTION -->
-        <section class="ai-promo">
-
-            <div class="container ai-promo-inner">
-
-                <div>
-
-                    <span class="eyebrow">
-                        SHOP SMARTER
-                    </span>
-
-                    <h2>
-                        Not sure what to choose?
-                    </h2>
-
-                    <p>
-                        Let our AI assistant help you find
-                        the perfect product.
-                    </p>
-
-                </div>
-
-
-                <button class="primary-btn"
-                        id="open-ai-promo">
-
-                    Talk to AI Assistant ↗
-
-                </button>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer id="footer">
-
-        <div class="container footer-content">
-
-            <a href="#" class="logo">
-                SHOP<span>IFY.</span>
-            </a>
-
-            <p>
-                Quality products. Better prices. Better shopping.
-            </p>
-
-            <p>
-                © 2026 SHOPIFY. All rights reserved.
-            </p>
-
+        <a href="#/favorites" class="icon-btn with-badge fav-link" aria-label="Sevimlilar">
+          <svg class="icon"><use href="#i-heart"/></svg>
+          <span class="badge-count" data-count="favorites" hidden>0</span>
+        </a>
+
+        <button class="icon-btn with-badge cart-btn" id="cart-button" type="button" aria-label="Savatcha" aria-controls="cart-drawer">
+          <svg class="icon"><use href="#i-bag"/></svg>
+          <span class="badge-count" data-count="cart" hidden>0</span>
+        </button>
+
+        <div class="dropdown" id="account-dropdown">
+          <button class="account-btn" id="account-button" type="button" aria-expanded="false" aria-controls="account-menu">
+            <span class="avatar" id="account-avatar"><svg class="icon icon-sm"><use href="#i-user"/></svg></span>
+            <span class="account-name" id="account-name">Kirish</span>
+          </button>
+          <div class="dropdown-menu account-menu" id="account-menu" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil pastki menyu -->
+  <nav class="bottom-nav" aria-label="Mobil menyu">
+    <a href="#top" data-nav="top"><svg class="icon"><use href="#i-home"/></svg><span>Bosh</span></a>
+    <a href="#products" data-nav="products"><svg class="icon"><use href="#i-catalog"/></svg><span>Katalog</span></a>
+    <a href="#/favorites" class="with-badge"><svg class="icon"><use href="#i-heart"/></svg><span>Sevimlilar</span><span class="badge-count" data-count="favorites" hidden>0</span></a>
+    <button type="button" class="with-badge" data-open-cart><svg class="icon"><use href="#i-bag"/></svg><span>Savat</span><span class="badge-count" data-count="cart" hidden>0</span></button>
+    <a href="#/profile" id="bottom-profile"><svg class="icon"><use href="#i-user"/></svg><span>Profil</span></a>
+  </nav>
+
+  <main id="main">
+    <span id="top" class="anchor-top"></span>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill"><svg class="icon icon-sm"><use href="#i-sparkles"/></svg> 2026 yangi kolleksiya</span>
+          <h1 id="hero-title">O‘zingizga mosini <span class="gradient-text">toping.</span></h1>
+          <p class="hero-lead">Har kuni kerak bo‘ladigan chiroyli, sifatli va foydali mahsulotlar. Bir necha bosishda tanlang, savatchaga qo‘shing va xaridni yakunlang.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary btn-lg">Xaridni boshlash <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            <a href="#deals" class="btn btn-ghost btn-lg"><svg class="icon"><use href="#i-tag"/></svg> Chegirmalar</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Mahsulotlar</dt><dd id="stat-products">—</dd></div>
+            <div><dt>Kategoriyalar</dt><dd id="stat-categories">—</dd></div>
+            <div><dt>Yetkazish</dt><dd>1–3 kun</dd></div>
+          </dl>
         </div>
 
-    </footer>
-
-
-    <!-- AI CHAT BUTTON -->
-    <button class="ai-launcher" id="ai-launcher">
-
-        <span class="ai-launcher-icon">✦</span>
-
-        <span>Ask AI</span>
-
-        <i></i>
-
-    </button>
-
-
-    <!-- AI CHAT WINDOW -->
-    <section class="chat-panel" id="chat-panel">
-
-        <div class="chat-header">
-
-            <div class="ai-avatar">✦</div>
-
-            <div class="chat-title">
-
-                <strong>SHOPIFY AI</strong>
-
-                <span>
-                    <i></i> Online Shopping Assistant
-                </span>
-
+        <div class="hero-visual">
+          <div class="hero-ring" aria-hidden="true"></div>
+          <article class="showcase" id="showcase" aria-live="polite">
+            <div class="showcase-media skeleton"></div>
+            <div class="showcase-body">
+              <span class="skeleton skeleton-line"></span>
+              <span class="skeleton skeleton-line short"></span>
             </div>
-
-            <button class="chat-close"
-                    id="chat-close">
-                ×
-            </button>
-
+          </article>
+          <div class="float-chip chip-top"><svg class="icon"><use href="#i-truck"/></svg><div><b>Tez yetkazish</b><small id="chip-delivery">Butun O‘zbekiston bo‘ylab</small></div></div>
+          <div class="float-chip chip-bottom"><svg class="icon"><use href="#i-return"/></svg><div><b>14 kun</b><small>ichida qaytarish</small></div></div>
         </div>
-
-
-        <div class="chat-messages" id="chat-messages">
-
-            <div class="message assistant-message">
-
-                <div class="message-avatar">✦</div>
-
-                <div class="message-bubble">
-
-                    Hello! 👋 Welcome to SHOPIFY.
-
-                    I'm your personal AI shopping assistant.
-
-                    Tell me what you need and I'll help
-                    you find the perfect product!
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="quick-prompts">
-
-            <button data-prompt="Recommend a product under $40.">
-                Under $40
-            </button>
-
-            <button data-prompt="Show me popular products.">
-                Popular products
-            </button>
-
-            <button data-prompt="Help me choose a gift.">
-                Gift ideas
-            </button>
-
-        </div>
-
-
-        <form class="chat-form" id="chat-form">
-
-            <input
-                type="text"
-                id="chat-input"
-                placeholder="Ask me anything..."
-                maxlength="1200"
-                required
-            >
-
-            <button type="submit" id="chat-send">
-                ➤
-            </button>
-
-        </form>
-
-
-        <p class="chat-disclaimer">
-            AI can make mistakes. Check product details before purchasing.
-        </p>
-
+      </div>
     </section>
 
+    <!-- Afzalliklar -->
+    <section class="features" aria-label="Afzalliklar">
+      <div class="container features-grid">
+        <div class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-sparkles"/></svg></span><div><b>Sifat kafolati</b><small>Sinovdan o‘tgan mahsulotlar</small></div></div>
+        <div class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-truck"/></svg></span><div><b>Tez yetkazish</b><small>Buyurtmani kuzatib boring</small></div></div>
+        <div class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Xavfsiz to‘lov</b><small>Qo‘lga olganda to‘laysiz</small></div></div>
+        <div class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-return"/></svg></span><div><b>Oson qaytarish</b><small>14 kunlik kafolat</small></div></div>
+      </div>
+    </section>
 
-    <div class="toast" id="toast"></div>
+    <!-- KATEGORIYALAR -->
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bo‘limlar</span>
+            <h2 id="categories-title">Kategoriyalar</h2>
+          </div>
+          <a href="#products" class="link-arrow" data-category-link="">Hammasini ko‘rish <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <div class="category-grid" id="category-grid">
+          <div class="category-tile skeleton"></div><div class="category-tile skeleton"></div><div class="category-tile skeleton"></div><div class="category-tile skeleton"></div>
+        </div>
+      </div>
+    </section>
 
+    <!-- CHEGIRMALAR -->
+    <section class="section section-tint" id="deals" aria-labelledby="deals-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow-hot">Aksiya</span>
+            <h2 id="deals-title">Kun takliflari</h2>
+            <p>Eng katta chegirmadagi mahsulotlar</p>
+          </div>
+          <div class="scroller-nav">
+            <button class="icon-btn icon-btn-outline" type="button" data-scroll="deals-track" data-dir="-1" aria-label="Oldingilari"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+            <button class="icon-btn icon-btn-outline" type="button" data-scroll="deals-track" data-dir="1" aria-label="Keyingilari"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+        <div class="scroller" id="deals-track"></div>
+      </div>
+    </section>
 
-    <script src="app.js"></script>
+    <!-- SIZ UCHUN (ko'rilgan, sevimli va savatchadagi mahsulotlar asosida) -->
+    <section class="section" id="for-you" aria-labelledby="for-you-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Shaxsiy tavsiyalar</span>
+            <h2 id="for-you-title">Siz uchun tanlovlar</h2>
+            <p>Ko‘rgan va yoqtirgan mahsulotlaringiz asosida</p>
+          </div>
+          <div class="scroller-nav">
+            <button class="icon-btn icon-btn-outline" type="button" data-scroll="for-you-track" data-dir="-1" aria-label="Oldingilari"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+            <button class="icon-btn icon-btn-outline" type="button" data-scroll="for-you-track" data-dir="1" aria-label="Keyingilari"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+        <div class="scroller" id="for-you-track"></div>
+      </div>
+    </section>
 
+    <!-- KATALOG -->
+    <section class="section" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Katalog</span>
+            <h2 id="products-title">Barcha mahsulotlar</h2>
+          </div>
+        </div>
+
+        <div class="catalog">
+          <div class="catalog-main">
+            <div class="toolbar">
+              <div class="toolbar-search">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="catalog-search" placeholder="Katalogdan qidirish" aria-label="Katalogdan qidirish">
+              </div>
+              <p class="result-count" id="result-count" aria-live="polite"></p>
+              <label class="select-wrap">
+                <span class="sr-only">Saralash</span>
+                <select id="sort-select">
+                  <option value="relevance" id="sort-relevance" hidden disabled>Mosligi bo‘yicha</option>
+                  <option value="popular">Ommabop</option>
+                  <option value="new">Yangilari</option>
+                  <option value="price_asc">Arzonroq</option>
+                  <option value="price_desc">Qimmatroq</option>
+                  <option value="discount">Chegirma kattaroq</option>
+                  <option value="rating">Reyting yuqori</option>
+                  <option value="name">Nomi (A–Z)</option>
+                </select>
+              </label>
+              <div class="view-toggle" role="group" aria-label="Ko‘rinish">
+                <button type="button" class="icon-btn" data-view="grid" aria-label="To‘r ko‘rinishi"><svg class="icon"><use href="#i-grid"/></svg></button>
+                <button type="button" class="icon-btn" data-view="list" aria-label="Ro‘yxat ko‘rinishi"><svg class="icon"><use href="#i-list"/></svg></button>
+              </div>
+            </div>
+
+            <!-- Filtrlar: ixcham menyular qatori -->
+            <div class="filter-bar" id="filters" role="group" aria-label="Filtrlar">
+              <div class="dropdown filter-dd">
+                <button class="filter-chip" type="button" id="cat-dd-btn" aria-expanded="false" aria-controls="cat-dd">
+                  <svg class="icon icon-sm"><use href="#i-catalog"/></svg><span id="cat-dd-label">Kategoriya</span><svg class="icon icon-sm chev"><use href="#i-chevron-down"/></svg>
+                </button>
+                <div class="dropdown-menu filter-menu cat-menu" id="cat-dd" hidden>
+                  <p class="dropdown-label">Kategoriya</p>
+                  <div class="filter-categories" id="filter-categories"></div>
+                </div>
+              </div>
+              <div class="dropdown filter-dd">
+                <button class="filter-chip" type="button" id="price-dd-btn" aria-expanded="false" aria-controls="price-dd">
+                  <svg class="icon icon-sm"><use href="#i-tag"/></svg><span id="price-dd-label">Narx</span><svg class="icon icon-sm chev"><use href="#i-chevron-down"/></svg>
+                </button>
+                <div class="dropdown-menu filter-menu price-menu" id="price-dd" hidden>
+                  <p class="dropdown-label">Narx (<span data-currency-label>so‘m</span>)</p>
+                  <div class="price-range">
+                    <input type="number" inputmode="decimal" min="0" id="price-min" placeholder="dan" aria-label="Eng kam narx">
+                    <span aria-hidden="true">—</span>
+                    <input type="number" inputmode="decimal" min="0" id="price-max" placeholder="gacha" aria-label="Eng yuqori narx">
+                  </div>
+                  <button class="text-btn" type="button" id="price-clear">Narxni tozalash</button>
+                </div>
+              </div>
+              <label class="chip-toggle"><input type="checkbox" id="filter-stock"><svg class="icon icon-sm"><use href="#i-check"/></svg>Sotuvda bor</label>
+              <label class="chip-toggle"><input type="checkbox" id="filter-sale"><svg class="icon icon-sm"><use href="#i-tag"/></svg>Chegirmada</label>
+              <label class="chip-toggle"><input type="checkbox" id="filter-rated"><svg class="icon icon-sm"><use href="#i-star"/></svg>4★ va yuqori</label>
+              <button class="text-btn filter-reset" type="button" id="filters-reset" hidden><svg class="icon icon-sm"><use href="#i-x"/></svg> Tozalash</button>
+            </div>
+            <div class="active-filters" id="active-filters"></div>
+            <p class="search-hint" id="search-hint" aria-live="polite" hidden></p>
+
+            <div class="product-grid" id="product-grid" aria-busy="true"></div>
+            <div class="load-more-wrap">
+              <button class="btn btn-soft" type="button" id="load-more" hidden>Yana ko‘rsatish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YAQINDA KO'RILGANLAR -->
+    <section class="section section-tint" id="recent" aria-labelledby="recent-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Tarix</span>
+            <h2 id="recent-title">Yaqinda ko‘rilganlar</h2>
+          </div>
+          <button class="text-btn" type="button" id="recent-clear">Tozalash</button>
+        </div>
+        <div class="scroller" id="recent-track"></div>
+      </div>
+    </section>
+
+    <!-- YORDAMCHI PROMO (ixcham) -->
+    <section class="section section-compact" aria-label="AI yordamchi">
+      <div class="container">
+        <div class="promo-banner">
+          <span class="promo-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+          <div class="promo-copy">
+            <h2>Nima tanlashni bilmayapsizmi?</h2>
+            <p>Byudjet va ehtiyojingizni yozing — AI yordamchi katalogdan mos mahsulotlarni topib beradi.</p>
+          </div>
+          <button class="btn btn-white" type="button" data-open-chat><svg class="icon icon-sm"><use href="#i-sparkles"/></svg> Yordamchiga yozish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALOQA va SAVOL-JAVOB -->
+    <section class="section section-tint" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Yordam markazi</span>
+          <h2 id="contact-title">Ko‘p beriladigan savollar</h2>
+          <div class="faq">
+            <details open>
+              <summary>Qanday buyurtma beraman?</summary>
+              <p>Mahsulotni savatchaga qo‘shing, savatchani oching va “Rasmiylashtirish” tugmasini bosing. Ro‘yxatdan o‘tgan bo‘lsangiz, manzil va telefonni kiritib, buyurtmani tasdiqlaysiz.</p>
+            </details>
+            <details>
+              <summary>Yetkazib berish qancha turadi?</summary>
+              <p id="faq-delivery">Kuryer orqali yetkazib berish 1–3 kun. Topshirish punktidan olib ketish bepul.</p>
+            </details>
+            <details>
+              <summary>Qanday to‘lash mumkin?</summary>
+              <p>Mahsulot qo‘lingizga tekkanda — naqd pul yoki Uzcard/Humo kartasi orqali to‘laysiz. Oldindan to‘lov talab qilinmaydi.</p>
+            </details>
+            <details>
+              <summary>Mahsulotni qaytarsa bo‘ladimi?</summary>
+              <p>Ha, 14 kun ichida, mahsulot ishlatilmagan va qadog‘i saqlangan bo‘lsa. “Aloqa” formasi orqali murojaat qiling.</p>
+            </details>
+            <details>
+              <summary>Buyurtmamni qanday kuzataman yoki bekor qilaman?</summary>
+              <p>Profil → “Buyurtmalarim” bo‘limida har bir buyurtmaning holati ko‘rinadi. Buyurtma jo‘natilmaguncha uni o‘sha yerdan bekor qilishingiz mumkin.</p>
+            </details>
+            <details>
+              <summary>Promokod qayerga kiritiladi?</summary>
+              <p>Savatchadagi “Promokod” maydoniga kiriting va “Qo‘llash” ni bosing — chegirma jami summadan avtomatik ayiriladi.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Bizga yozing</h3>
+          <p class="muted">Savol, taklif yoki shikoyatingiz bo‘lsa — javob beramiz.</p>
+          <form id="contact-form" class="form" novalidate>
+            <div class="form-row">
+              <label class="field"><span>Ismingiz</span><input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>
+              <label class="field"><span>Email</span><input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+            </div>
+            <label class="field"><span>Telefon <em>(ixtiyoriy)</em></span><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+            <label class="field"><span>Xabar</span><textarea name="message" rows="4" required minlength="5" maxlength="2000"></textarea></label>
+            <p class="form-error" role="alert"></p>
+            <button class="btn btn-primary" type="submit"><svg class="icon"><use href="#i-send"/></svg> Yuborish</button>
+          </form>
+          <ul class="contact-list">
+            <li><svg class="icon"><use href="#i-pin"/></svg> Toshkent shahri, O‘zbekiston</li>
+            <li><svg class="icon"><use href="#i-clock"/></svg> Har kuni 9:00 — 21:00</li>
+          </ul>
+          <div class="map-wrap">
+            <iframe title="Xarita: Toshkent" loading="lazy" referrerpolicy="no-referrer"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=69.2000%2C41.2700%2C69.3400%2C41.3500&amp;layer=mapnik&amp;marker=41.3111%2C69.2797"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-text">SHOP<span>IFY</span></span></a>
+        <p>Sifatli mahsulotlar, qulay narxlar va yoqimli xarid tajribasi.</p>
+        <form class="subscribe" id="subscribe-form" novalidate>
+          <label class="sr-only" for="subscribe-email">Email</label>
+          <input id="subscribe-email" name="email" type="email" placeholder="Email manzilingiz" required autocomplete="email">
+          <button class="btn btn-primary" type="submit">Obuna</button>
+        </form>
+        <small class="muted">Yangi kolleksiya va chegirmalar haqida birinchi bo‘lib biling.</small>
+      </div>
+      <div>
+        <h4>Do‘kon</h4>
+        <ul>
+          <li><a href="#products">Katalog</a></li>
+          <li><a href="#categories">Kategoriyalar</a></li>
+          <li><a href="#deals">Chegirmalar</a></li>
+          <li><button type="button" class="link-btn" data-open-chat>Yordamchi</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Xaridorlarga</h4>
+        <ul>
+          <li><a href="#/orders">Buyurtmalarim</a></li>
+          <li><a href="#/favorites">Sevimlilar</a></li>
+          <li><a href="#/compare">Solishtirish</a></li>
+          <li><a href="#/addresses">Manzillarim</a></li>
+          <li><a href="#/profile">Profil</a></li>
+          <li><a href="#contact">Savol-javob va aloqa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kategoriyalar</h4>
+        <ul id="footer-categories"></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> SHOPIFY. Barcha huquqlar himoyalangan.</p>
+      <p class="muted">Mahsulot fotosuratlari: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </footer>
+
+  <!-- Solishtirish paneli (tanlangan mahsulotlar) -->
+  <div class="compare-bar" id="compare-bar" role="region" aria-label="Solishtirish ro‘yxati" hidden></div>
+
+  <!-- Suzuvchi tugmalar -->
+  <button class="to-top" id="to-top" type="button" aria-label="Yuqoriga qaytish" hidden><svg class="icon"><use href="#i-arrow-up"/></svg></button>
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-controls="chat-panel" aria-expanded="false">
+    <span class="chat-launcher-icon"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+    <span class="chat-launcher-text">Yordamchi</span>
+    <i class="online-dot" aria-hidden="true"></i>
+  </button>
+
+  <!-- YORDAMCHI (chat) -->
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <header class="chat-header">
+      <span class="chat-avatar"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+      <div class="chat-title">
+        <strong id="chat-title">SHOPIFY yordamchisi</strong>
+        <small><i class="online-dot" aria-hidden="true"></i> <span id="chat-mode">Onlayn</span></small>
+      </div>
+      <button class="icon-btn" id="chat-reset" type="button" aria-label="Suhbatni tozalash" title="Suhbatni tozalash"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button>
+      <button class="icon-btn" id="chat-close" type="button" aria-label="Yopish"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="quick-prompts" id="quick-prompts">
+      <button type="button" data-prompt="50$ gacha nima tavsiya qilasiz?">50$ gacha</button>
+      <button type="button" data-prompt="Qaysi mahsulotlar chegirmada?">Chegirmalar</button>
+      <button type="button" data-prompt="Sovg‘a uchun nima olsam bo‘ladi?">Sovg‘a g‘oyalari</button>
+      <button type="button" data-prompt="Eng ommabop mahsulotlar qaysilar?">Ommabop</button>
+      <button type="button" data-prompt="Yetkazib berish qancha turadi?">Yetkazib berish</button>
+    </div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <input type="text" id="chat-input" placeholder="Savolingizni yozing…" maxlength="1200" aria-label="Xabar" required>
+      <button type="submit" id="chat-send" aria-label="Yuborish"><svg class="icon"><use href="#i-send"/></svg></button>
+    </form>
+    <p class="chat-disclaimer" id="chat-disclaimer">Yordamchi xato qilishi mumkin. Xariddan oldin mahsulot ma’lumotlarini tekshiring.</p>
+  </section>
+
+  <!-- Mobil menyu (chap panel) -->
+  <dialog class="sheet sheet-left" id="drawer-menu" aria-label="Menyu">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <a href="#top" class="logo" data-close><span class="logo-mark" aria-hidden="true">S</span><span class="logo-text">SHOP<span>IFY</span></span></a>
+        <button class="icon-btn" type="button" data-close aria-label="Yopish"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="sheet-body">
+        <div class="drawer-account" id="drawer-account"></div>
+        <nav class="drawer-nav" aria-label="Mobil menyu">
+          <a href="#top" data-close><svg class="icon"><use href="#i-home"/></svg> Bosh sahifa</a>
+          <a href="#products" data-close data-category-link=""><svg class="icon"><use href="#i-catalog"/></svg> Katalog</a>
+          <a href="#deals" data-close><svg class="icon"><use href="#i-tag"/></svg> Chegirmalar</a>
+          <a href="#/favorites" data-close><svg class="icon"><use href="#i-heart"/></svg> Sevimlilar</a>
+          <a href="#/orders" data-close><svg class="icon"><use href="#i-package"/></svg> Buyurtmalarim</a>
+          <a href="#/compare" data-close class="with-badge"><svg class="icon"><use href="#i-compare"/></svg> Solishtirish <span class="badge-count static" data-count="compare" hidden>0</span></a>
+          <a href="#/addresses" data-close><svg class="icon"><use href="#i-pin"/></svg> Manzillarim</a>
+          <a href="#contact" data-close><svg class="icon"><use href="#i-mail"/></svg> Aloqa</a>
+        </nav>
+        <h4 class="drawer-label">Kategoriyalar</h4>
+        <div class="drawer-categories" id="drawer-categories"></div>
+        <h4 class="drawer-label">Ko‘rinish rejimi</h4>
+        <div class="segmented" role="group" aria-label="Ko‘rinish rejimi">
+          <button type="button" data-theme-set="light"><svg class="icon icon-sm"><use href="#i-sun"/></svg>Yorug‘</button>
+          <button type="button" data-theme-set="dark"><svg class="icon icon-sm"><use href="#i-moon"/></svg>Qorong‘i</button>
+          <button type="button" data-theme-set="system"><svg class="icon icon-sm"><use href="#i-monitor"/></svg>Tizim</button>
+        </div>
+        <h4 class="drawer-label">Valyuta</h4>
+        <div class="segmented" role="group" aria-label="Valyuta">
+          <button type="button" data-currency-set="UZS">So‘m</button>
+          <button type="button" data-currency-set="USD">Dollar ($)</button>
+        </div>
+        <button class="btn btn-soft btn-block install-btn" type="button" data-action="install" hidden><svg class="icon icon-sm"><use href="#i-download"/></svg> Ilovani o‘rnatish</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Savatcha (o'ng panel) -->
+  <dialog class="sheet sheet-right" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <strong id="cart-title">Savatcha</strong>
+        <button class="icon-btn" type="button" data-close aria-label="Yopish"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="sheet-body" id="cart-body"></div>
+      <div class="sheet-foot" id="cart-foot"></div>
+    </div>
+  </dialog>
+
+  <!-- Umumiy oyna: mahsulot, kirish, buyurtma, profil, manzillar, solishtirish -->
+  <dialog class="modal" id="modal">
+    <div class="modal-inner">
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Yopish"><svg class="icon"><use href="#i-x"/></svg></button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript><p class="noscript">Saytdan to‘liq foydalanish uchun brauzerda JavaScript’ni yoqing.</p></noscript>
 </body>
 </html>
