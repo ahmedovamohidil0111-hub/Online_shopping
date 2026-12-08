@@ -31,6 +31,17 @@ if not exist "node_modules" (
   )
 )
 
+rem Loyiha ichida lokal MariaDB bo'lsa (.local-db), avval uni yoqamiz (port 3307).
+if exist "%~dp0.local-db\mariadb\bin\mariadbd.exe" (
+  netstat -an | find "127.0.0.1:3307" | find "LISTENING" >nul
+  if errorlevel 1 (
+    echo [i] Lokal ma'lumotlar bazasi ishga tushirilmoqda - ochilgan kichik oynani yopmang...
+    start "SHOPIFY baza" /min "%~dp0start-db.bat"
+    timeout /t 6 /nobreak >nul
+  )
+  goto db_ready
+)
+
 netstat -an | find ":3306" | find "LISTENING" >nul
 if errorlevel 1 (
   if exist "C:\xampp\mysql_start.bat" (
@@ -43,6 +54,7 @@ if errorlevel 1 (
   )
 )
 
+:db_ready
 echo [i] Server ishga tushmoqda. Sayt brauzerda o'zi ochiladi.
 echo [i] To'xtatish uchun shu oynani yoping yoki Ctrl+C bosing.
 echo.
