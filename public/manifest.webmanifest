@@ -1,0 +1,13 @@
+{
+  "name": "SHOPIFY — aqlli xarid",
+  "short_name": "SHOPIFY",
+  "description": "Kiyim, elektronika, aksessuar, go‘zallik, uy va sport mahsulotlari",
+  "lang": "uz",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a12",
+  "theme_color": "#7c3aed",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
